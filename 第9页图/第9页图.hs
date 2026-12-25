@@ -1,5 +1,5 @@
 hailun x y z=
-    sqrt p*(p-x)*(p-y)*(p-z) 
+    sqrt (p*(p-x)*(p-y)*(p-z))
     where p = (x+y+z)/2
 
 main = do

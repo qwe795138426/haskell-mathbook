@@ -16,10 +16,11 @@ main = do
 
 lamda :: (Ord a, Show a, Floating a) => a -> a -> a -> [String]
 lamda x y z
-    |m > 0 = [show (m_1+p),show (m_1-p)]
-    |m == 0 = [show m_1]
+    |x == 0 = ["Illegal input"]
+    |m > 0 = [show (mid + offset), show (mid - offset)]
+    |m == 0 = [show mid]
     |m < 0 = ["No answer"]
-    |otherwise =["Illegal input"]
-    where m = y^2-4*x*z
-          m_1 = sqrt m/2
-          p = (-y)/2*x
+    |otherwise = ["Illegal input"]
+    where m = y^2 - 4*x*z
+          mid = (-y) / (2*x)
+          offset = sqrt m / (2*x)
