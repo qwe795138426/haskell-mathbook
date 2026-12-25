@@ -1,7 +1,8 @@
-import System.IO.Utf8
+import System.IO (hSetEncoding, stdout, utf8)
 
 main :: IO ()
 main = do
+    hSetEncoding stdout utf8
     putStrLn "该程序用于计算斐波那次数列的第n项"
     putStrLn "输入计算的项数："
     n <- getLine

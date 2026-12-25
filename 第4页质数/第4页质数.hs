@@ -1,16 +1,18 @@
-primeNumber :: Double  -> Bool
-primeNumber x
-    |x==1 = error "Can't be equal to 1"
-    |x < 0 = error "It can't be negative"
-    |floor (x/2) < ceiling (x/2) || floor (x/3) < ceiling (x/3) || floor (x/3) < ceiling (x/3) = False 
-    |otherwise = False 
+import Data.Char (isSpace)
+import Data.Ratio (denominator, numerator)
+import Numeric (readFloat, readSigned)
+import System.Exit (die)
 
-
+primeNumber :: Integer -> Bool
+primeNumber n = n >= 2 && all ((/= 0) . mod n) divisors
+  where
+    divisors = takeWhile (\d -> d * d <= n) [2..]
 
 main :: IO ()
 main = do
     print "n"
-    num_1 <- getLine
-    let num_2 = read num_1 ::Double
-    let ansewer = primeNumber num_2
-    print ansewer
+    input <- getLine
+    case readSigned readFloat (dropWhile isSpace input) of
+        [(value, rest)] | all isSpace rest ->
+            print (denominator value == 1 && primeNumber (numerator value))
+        _ -> die "Expected a number"
